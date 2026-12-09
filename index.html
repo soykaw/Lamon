@@ -16721,13 +16721,13 @@ body #lgnOv form#lgnBox>#lgnGuest{grid-column:3}
   });
   D.addEventListener('click',function(e){
     var t=e.target;
-    if(!touch||off||(t&&t.closest&&t.closest('#fsBtn,input,select,textarea,#lgnOv,#admPanel')))return;
+    if(!touch||off||(t&&t.closest&&t.closest('#fsBtn,input,select,textarea,#admPanel')))return;
     go();
   },true);
   /* การแตะจอระหว่างเล่น (ลากจอยสติ๊ก) อาจไม่เกิด click จึงฟัง touchend ด้วย */
   D.addEventListener('touchend',function(e){
     var t=e.target;
-    if(off||(t&&t.closest&&t.closest('button,a,input,select,textarea,label,#lgnOv,#admPanel')))return;
+    var inL=t&&t.closest&&t.closest('#lgnOv');if(off||(t&&t.closest&&t.closest(inL?'input,select,textarea,#admPanel':'button,a,input,select,textarea,label,#lgnOv,#admPanel')))return;
     go();
   },true);
   function changed(){label();window.dispatchEvent(new Event('resize'))}
